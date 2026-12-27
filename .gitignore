@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Local / raw source photos (web-ready copies live in public/photos/)
+pics/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment & editor files
+.env
+.env.local
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
