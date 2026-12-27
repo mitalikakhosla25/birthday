@@ -173,13 +173,13 @@ export const FloatingMusicPlayer: React.FC<FloatingMusicPlayerProps> = ({
             <div className="flex items-start justify-between gap-2 mb-2">
               <div className="min-w-0">
                 <p className="font-hand text-base text-sage-600 leading-none mb-0.5">
-                  Now spinning
+                  Abhi chal raha hai
                 </p>
                 <p className="font-serif text-sm font-semibold text-cocoa-900 truncate">
                   {BIRTHDAY_CONFIG.featuredSong.title}
                 </p>
                 <p className="font-body text-[11px] text-cocoa-700/80 truncate">
-                  {usingCustomAudio ? 'Custom song loaded' : 'Sweet built-in music box'}
+                  {usingCustomAudio ? 'Custom song loaded' : 'Sweet music box'}
                 </p>
               </div>
               <button
@@ -242,7 +242,7 @@ export const FloatingMusicPlayer: React.FC<FloatingMusicPlayerProps> = ({
           <Music className="w-4 h-4" />
         </span>
         <span className="font-note text-base hidden sm:inline pr-1">
-          {isPlaying ? 'Playing…' : 'Play song'}
+          {isPlaying ? 'Baj raha hai…' : 'Gaana chalao'}
         </span>
         {/* Subtle soundwave bars when playing */}
         {isPlaying && !isMuted && (

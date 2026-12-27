@@ -37,10 +37,10 @@ export const MemoriesSection: React.FC<MemoriesSectionProps> = ({ onOpenPhoto })
             Section B • Scrapbook Spread
           </span>
           <h2 className="font-serif text-3xl sm:text-5xl font-bold text-cocoa-900 mt-3">
-            Our little <span className="italic text-sage-600">memories</span>
+            Humari chhoti <span className="italic text-sage-600">yaadein</span>
           </h2>
           <p className="font-hand text-2xl text-cocoa-700 mt-2 max-w-xl mx-auto">
-            Tiny snapshots of growing up, silly trips, and all the moments I wish I could bottle up forever.
+            Bachpan ki masti, pagal selfies, trips aur woh sab moments jo dil ke bahut kareeb hain.
           </p>
         </motion.div>
 
@@ -99,8 +99,8 @@ export const MemoriesSection: React.FC<MemoriesSectionProps> = ({ onOpenPhoto })
               </div>
 
               <div className="text-center font-hand text-lg text-cream-200 mt-2 lg:mt-3">
-                <span className="lg:hidden">swipe &amp; tap any frame to zoom ♡</span>
-                <span className="hidden lg:inline">click any frame to zoom ♡</span>
+                <span className="lg:hidden">swipe karo &amp; tap karke zoom karo ♡</span>
+                <span className="hidden lg:inline">zoom karne ke liye tap karo ♡</span>
               </div>
             </div>
 
@@ -108,7 +108,7 @@ export const MemoriesSection: React.FC<MemoriesSectionProps> = ({ onOpenPhoto })
             <div className="relative mt-6 bg-butter-200/75 p-4 rounded-sm shadow-paper rotate-2 border border-butter-300">
               <div className="washi-tape washi-sage w-20 -top-3 left-1/2 -translate-x-1/2 absolute" />
               <p className="font-hand text-xl text-cocoa-900 leading-snug text-center">
-                “Each photo here holds a tiny piece of my heart & reminds me how lucky I am to be your sister.”
+                “Har ek photo mein mere dil ka ek chhota sa tukda hai — kitni lucky hoon main ki tum meri behan ho.”
               </p>
             </div>
           </motion.div>

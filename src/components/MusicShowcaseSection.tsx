@@ -39,7 +39,7 @@ export const MusicShowcaseSection: React.FC<MusicShowcaseSectionProps> = ({
             <div className="md:col-span-6 flex flex-col items-center">
               <div className="relative bg-cream-50 border-2 border-kraft-300 rounded-2xl px-4 py-2 shadow-sm mb-3">
                 <p className="font-note text-base sm:text-lg text-cocoa-900 tracking-wide">
-                  THIS SONG REMINDS ME OF YOU!
+                  YE GAANA TUMHARI YAAD DILATA HAI!
                 </p>
                 <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-cream-50 border-r-2 border-b-2 border-kraft-300 rotate-45" />
               </div>
@@ -63,7 +63,7 @@ export const MusicShowcaseSection: React.FC<MusicShowcaseSectionProps> = ({
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sage-500 text-cream-50 font-note text-lg shadow-paper hover:bg-sage-600 transition-colors"
                 >
                   {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                  {isPlaying ? 'Pause turntable' : 'Spin the record'}
+                  {isPlaying ? 'Pause karo' : 'Gaana chalao'}
                 </button>
                 <button
                   type="button"
@@ -87,8 +87,8 @@ export const MusicShowcaseSection: React.FC<MusicShowcaseSectionProps> = ({
               </h3>
               <p className="font-body text-xs text-sage-600 font-semibold mt-0.5">
                 {usingCustomAudio
-                  ? 'Playing your custom MP3 track'
-                  : 'Playing gentle built-in music box (drop public/music/song.mp3 to swap!)'}
+                  ? 'Tumhara custom MP3 chal raha hai'
+                  : 'Sweet music box chal raha hai (apna song public/music/song.mp3 mein daalo!)'}
               </p>
               <p className="font-hand text-2xl text-cocoa-700 leading-snug mt-3">
                 “{BIRTHDAY_CONFIG.featuredSong.dedication}”

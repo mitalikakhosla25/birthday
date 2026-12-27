@@ -50,7 +50,7 @@ export const FinalSection: React.FC<FinalSectionProps> = ({
 
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-butter-200/80 text-kraft-700 font-note text-base">
             <Sparkles className="w-4 h-4" />
-            Make a sweet 16 wish
+            Ek sweet 16 wish maango
           </span>
 
           <h2 className="font-serif text-3xl sm:text-5xl font-bold text-cocoa-900 mt-4 leading-tight">
@@ -82,12 +82,12 @@ export const FinalSection: React.FC<FinalSectionProps> = ({
               {candlesLit ? (
                 <>
                   <Wind className="w-4 h-4" />
-                  Blow out your candles
+                  Candles bujha do
                 </>
               ) : (
                 <>
                   <Flame className="w-4 h-4 text-butter-200" />
-                  Relight candles
+                  Phir se jala do
                 </>
               )}
             </button>
@@ -120,13 +120,13 @@ export const FinalSection: React.FC<FinalSectionProps> = ({
               className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-sage-100 text-sage-600 border border-sage-300 font-note text-base hover:bg-sage-200 transition-colors"
             >
               <RotateCcw className="w-4 h-4" />
-              Replay opening surprise
+              Surprise phir se dekho
             </button>
           </div>
         </motion.div>
 
         <p className="font-body text-xs text-cocoa-700/70 mt-8">
-          Handmade with love for {BIRTHDAY_CONFIG.sisterName}’s {BIRTHDAY_CONFIG.age}th Birthday ♡
+          Pyaar se banaya sirf {BIRTHDAY_CONFIG.sisterName} ke {BIRTHDAY_CONFIG.age}th Birthday ke liye ♡
         </p>
       </div>
     </footer>

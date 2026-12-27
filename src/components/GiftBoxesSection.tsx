@@ -38,13 +38,13 @@ export const GiftBoxesSection: React.FC<GiftBoxesSectionProps> = ({ onCelebrate 
         >
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-cream-50 border border-peach-200 text-peach-500 font-note text-base shadow-sm">
             <Gift className="w-4 h-4" />
-            Section E • Pick A Present
+            Section E • Gift Chuno
           </span>
           <h2 className="font-serif text-3xl sm:text-5xl font-bold text-cocoa-900 mt-3">
-            A little <span className="italic text-kraft-600">gift</span> for you
+            Chhote-chhote <span className="italic text-kraft-600">gifts</span> tumhare liye
           </h2>
           <p className="font-hand text-2xl text-cocoa-700 mt-2">
-            Four wrapped boxes waiting with vouchers, hidden photos & sister promises!
+            Chaar gift boxes — vouchers, chhupi hui photo aur Didi ke vaade!
           </p>
         </motion.div>
 
@@ -67,7 +67,7 @@ export const GiftBoxesSection: React.FC<GiftBoxesSectionProps> = ({ onCelebrate 
                 {isOpened && (
                   <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sage-100 text-sage-600 text-[11px] font-semibold">
                     <Check className="w-3 h-3" />
-                    Opened
+                    Khul gaya
                   </span>
                 )}
 
@@ -86,7 +86,7 @@ export const GiftBoxesSection: React.FC<GiftBoxesSectionProps> = ({ onCelebrate 
                   {gift.label}
                 </h3>
                 <p className="font-hand text-xl text-kraft-600 mt-1">
-                  {isOpened ? 'tap to peek again ♡' : 'unwrap me!'}
+                  {isOpened ? 'phir se dekho ♡' : 'unwrap karo!'}
                 </p>
               </motion.button>
             );
@@ -167,7 +167,7 @@ export const GiftBoxesSection: React.FC<GiftBoxesSectionProps> = ({ onCelebrate 
                 onClick={() => setActiveGift(null)}
                 className="mt-6 px-6 py-2.5 rounded-full bg-kraft-500 text-cream-50 font-note text-lg hover:bg-kraft-600 transition-colors shadow-sm"
               >
-                Keep this gift ♡
+                Ye gift sambhal ke rakho ♡
               </button>
             </motion.div>
           </motion.div>

@@ -1,5 +1,5 @@
 // Lush, sweet Web Audio API cottagecore music-box & soft celesta lullaby.
-// Automatically plays if public/music/song.mp3 hasn't been added yet!
+// Stops INSTANTLY on pause by tracking & cancelling every active oscillator node!
 
 const NOTE_FREQS: Record<string, number> = {
   C3: 130.81,
@@ -29,9 +29,7 @@ interface NoteEvent {
   vel?: number;
 }
 
-// Sweet, nostalgic "Happy Birthday" music-box waltz arrangement in warm F major
 const MELODY: NoteEvent[] = [
-  // Phrase 1: "Happy birthday to you"
   { note: 'C5', beat: 0.0, dur: 0.72, vel: 0.72 },
   { note: 'C5', beat: 0.75, dur: 0.25, vel: 0.62 },
   { note: 'D5', beat: 1.0, dur: 1.0, vel: 0.85 },
@@ -39,7 +37,6 @@ const MELODY: NoteEvent[] = [
   { note: 'F5', beat: 3.0, dur: 1.0, vel: 0.9 },
   { note: 'E5', beat: 4.0, dur: 2.0, vel: 0.82 },
 
-  // Phrase 2: "Happy birthday to you"
   { note: 'C5', beat: 6.5, dur: 0.72, vel: 0.72 },
   { note: 'C5', beat: 7.25, dur: 0.25, vel: 0.62 },
   { note: 'D5', beat: 7.5, dur: 1.0, vel: 0.85 },
@@ -47,7 +44,6 @@ const MELODY: NoteEvent[] = [
   { note: 'G5', beat: 9.5, dur: 1.0, vel: 0.92 },
   { note: 'F5', beat: 10.5, dur: 2.0, vel: 0.85 },
 
-  // Phrase 3: "Happy birthday dear Piyuuu"
   { note: 'C5', beat: 13.0, dur: 0.72, vel: 0.72 },
   { note: 'C5', beat: 13.75, dur: 0.25, vel: 0.65 },
   { note: 'A5', beat: 14.0, dur: 1.0, vel: 0.95 },
@@ -56,7 +52,6 @@ const MELODY: NoteEvent[] = [
   { note: 'E5', beat: 17.0, dur: 1.0, vel: 0.78 },
   { note: 'D5', beat: 18.0, dur: 1.9, vel: 0.82 },
 
-  // Phrase 4: "Happy birthday to you"
   { note: 'Bb4', beat: 20.5, dur: 0.72, vel: 0.75 },
   { note: 'Bb4', beat: 21.25, dur: 0.25, vel: 0.68 },
   { note: 'A5', beat: 21.5, dur: 1.0, vel: 0.9 },
@@ -65,31 +60,25 @@ const MELODY: NoteEvent[] = [
   { note: 'F5', beat: 24.5, dur: 2.8, vel: 0.85 },
 ];
 
-// Gentle warm arpeggiated harp/celesta accompaniment underneath
 const CHORDS: NoteEvent[] = [
-  // F major
   { note: 'F3', beat: 1.0, dur: 2.8, vel: 0.26 },
   { note: 'A3', beat: 1.5, dur: 2.2, vel: 0.2 },
   { note: 'C4', beat: 2.0, dur: 1.8, vel: 0.22 },
-  // C major
   { note: 'C3', beat: 4.0, dur: 2.5, vel: 0.24 },
   { note: 'G3', beat: 4.5, dur: 2.0, vel: 0.19 },
   { note: 'Bb3', beat: 5.0, dur: 1.6, vel: 0.16 },
-  // C7 -> F major
   { note: 'C3', beat: 7.5, dur: 2.4, vel: 0.24 },
   { note: 'G3', beat: 8.0, dur: 2.0, vel: 0.19 },
   { note: 'E4', beat: 8.5, dur: 1.6, vel: 0.16 },
   { note: 'F3', beat: 10.5, dur: 2.5, vel: 0.26 },
   { note: 'A3', beat: 11.0, dur: 2.0, vel: 0.2 },
   { note: 'C4', beat: 11.5, dur: 1.6, vel: 0.22 },
-  // F -> Bb
   { note: 'F3', beat: 14.0, dur: 2.6, vel: 0.25 },
   { note: 'C4', beat: 14.5, dur: 2.0, vel: 0.2 },
   { note: 'A4', beat: 15.0, dur: 1.6, vel: 0.18 },
   { note: 'Bb3', beat: 17.0, dur: 2.8, vel: 0.24 },
   { note: 'D4', beat: 17.5, dur: 2.2, vel: 0.19 },
   { note: 'F4', beat: 18.0, dur: 1.8, vel: 0.18 },
-  // F -> C7 -> F closing cadence
   { note: 'F3', beat: 21.5, dur: 2.0, vel: 0.24 },
   { note: 'A3', beat: 22.0, dur: 1.6, vel: 0.2 },
   { note: 'C3', beat: 23.5, dur: 1.4, vel: 0.22 },
@@ -102,11 +91,13 @@ const CHORDS: NoteEvent[] = [
 
 const SEC_PER_BEAT = 0.6;
 const LOOP_SECONDS = 29 * SEC_PER_BEAT;
+const BASE_VOLUME = 0.22;
 
 export class MusicBoxPlayer {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
   private timer: number | null = null;
+  private activeNodes: Set<AudioNode> = new Set();
   private playing = false;
   private muted = false;
 
@@ -117,12 +108,11 @@ export class MusicBoxPlayer {
           window.AudioContext ||
           (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
         this.ctx = new AudioCtx();
-        this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.value = this.muted ? 0 : 0.22;
-        this.masterGain.connect(this.ctx.destination);
       }
-      if (this.ctx.state === 'suspended') {
-        this.ctx.resume().catch(() => {});
+      if (!this.masterGain) {
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = this.muted ? 0 : BASE_VOLUME;
+        this.masterGain.connect(this.ctx.destination);
       }
       return this.ctx;
     } catch {
@@ -130,7 +120,13 @@ export class MusicBoxPlayer {
     }
   }
 
-  private playBellNote(freq: number, start: number, duration: number, velocity: number, isMelody: boolean) {
+  private playBellNote(
+    freq: number,
+    start: number,
+    duration: number,
+    velocity: number,
+    isMelody: boolean
+  ) {
     if (!this.ctx || !this.masterGain) return;
 
     const osc = this.ctx.createOscillator();
@@ -141,7 +137,6 @@ export class MusicBoxPlayer {
     osc.type = 'sine';
     osc.frequency.setValueAtTime(freq, start);
 
-    // Subtle music-box tine harmonic shimmer
     sparkle.type = 'triangle';
     sparkle.frequency.setValueAtTime(freq * 2, start);
     sparkleGain.gain.setValueAtTime(isMelody ? 0.16 : 0.05, start);
@@ -156,15 +151,33 @@ export class MusicBoxPlayer {
     sparkleGain.connect(env);
     env.connect(this.masterGain);
 
+    this.activeNodes.add(osc);
+    this.activeNodes.add(sparkle);
+    this.activeNodes.add(env);
+
+    osc.onended = () => {
+      this.activeNodes.delete(osc);
+      this.activeNodes.delete(sparkle);
+      this.activeNodes.delete(env);
+      try {
+        osc.disconnect();
+        sparkle.disconnect();
+        sparkleGain.disconnect();
+        env.disconnect();
+      } catch {
+        // Ignore already disconnected nodes
+      }
+    };
+
     osc.start(start);
     sparkle.start(start);
-    osc.stop(start + duration + 0.06);
-    sparkle.stop(start + duration + 0.06);
+    osc.stop(start + duration + 0.05);
+    sparkle.stop(start + duration + 0.05);
   }
 
   private schedulePhrase() {
     if (!this.ctx || !this.masterGain || !this.playing) return;
-    const now = this.ctx.currentTime + 0.08;
+    const now = this.ctx.currentTime + 0.05;
 
     for (const item of CHORDS) {
       const freq = NOTE_FREQS[item.note];
@@ -204,6 +217,12 @@ export class MusicBoxPlayer {
     if (ctx.state !== 'running') return false;
     if (this.playing) return true;
 
+    // Ensure master gain is cleanly restored if previously silenced
+    if (this.masterGain) {
+      this.masterGain.gain.cancelScheduledValues(ctx.currentTime);
+      this.masterGain.gain.setValueAtTime(this.muted ? 0 : BASE_VOLUME, ctx.currentTime);
+    }
+
     this.playing = true;
     this.schedulePhrase();
     this.timer = window.setInterval(() => {
@@ -212,18 +231,47 @@ export class MusicBoxPlayer {
     return true;
   }
 
+  /** Stops ALL sound & scheduled future notes IMMEDIATELY (zero lingering!) */
   stop() {
     this.playing = false;
+
     if (this.timer !== null) {
       window.clearInterval(this.timer);
       this.timer = null;
+    }
+
+    // 1. Cut master volume to 0 right this instant
+    if (this.masterGain && this.ctx) {
+      const now = this.ctx.currentTime;
+      this.masterGain.gain.cancelScheduledValues(now);
+      this.masterGain.gain.setValueAtTime(0, now);
+    }
+
+    // 2. Immediately stop and disconnect every scheduled/playing oscillator
+    this.activeNodes.forEach((node) => {
+      try {
+        if ('stop' in node && typeof (node as OscillatorNode).stop === 'function') {
+          (node as OscillatorNode).stop();
+        }
+        node.disconnect();
+      } catch {
+        // Ignore nodes that haven't started or already ended
+      }
+    });
+    this.activeNodes.clear();
+
+    // 3. Suspend AudioContext right away for guaranteed instant silence on mobile too
+    if (this.ctx && this.ctx.state === 'running') {
+      this.ctx.suspend().catch(() => {});
     }
   }
 
   setMuted(muted: boolean) {
     this.muted = muted;
     if (this.masterGain && this.ctx) {
-      this.masterGain.gain.setTargetAtTime(muted ? 0 : 0.22, this.ctx.currentTime, 0.06);
+      const now = this.ctx.currentTime;
+      this.masterGain.gain.cancelScheduledValues(now);
+      this.masterGain.gain.setValueAtTime(muted ? 0 : BASE_VOLUME, now);
     }
   }
 
@@ -232,6 +280,7 @@ export class MusicBoxPlayer {
     if (this.ctx) {
       this.ctx.close().catch(() => {});
       this.ctx = null;
+      this.masterGain = null;
     }
   }
 }

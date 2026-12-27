@@ -9,10 +9,10 @@ interface FavouriteGallerySectionProps {
 }
 
 const FILTERS: Array<{ id: PhotoCategory; label: string }> = [
-  { id: 'all', label: 'All Moments' },
-  { id: 'childhood', label: 'Little Piyuuu' },
-  { id: 'adventures', label: 'Adventures' },
-  { id: 'together', label: 'Us Together' },
+  { id: 'all', label: 'Sab Yaadein' },
+  { id: 'childhood', label: 'Chhotu Piyuuu' },
+  { id: 'adventures', label: 'Trips & Vibes' },
+  { id: 'together', label: 'Hum Dono' },
 ];
 
 export const FavouriteGallerySection: React.FC<FavouriteGallerySectionProps> = ({
@@ -70,10 +70,10 @@ export const FavouriteGallerySection: React.FC<FavouriteGallerySectionProps> = (
             Section F • Vintage Camera Roll
           </span>
           <h2 className="font-serif text-3xl sm:text-5xl font-bold text-cocoa-900 mt-3">
-            Our favourite <span className="italic text-sage-600">memories</span>
+            Humari favourite <span className="italic text-sage-600">memories</span>
           </h2>
           <p className="font-hand text-2xl text-cocoa-700 mt-2">
-            Flip through the camera viewfinder or tap any frame along the film roll!
+            Camera ke viewfinder mein dekho ya neeche film roll par tap karo!
           </p>
 
           {/* Filter Pills */}
@@ -200,7 +200,7 @@ export const FavouriteGallerySection: React.FC<FavouriteGallerySectionProps> = (
                   onClick={openCurrentInLightbox}
                   className="px-5 py-2.5 min-h-[44px] rounded-full bg-peach-300 text-cocoa-900 font-note text-lg shadow-sm hover:bg-peach-200 active:scale-95 transition-all"
                 >
-                  View full photo
+                  Full photo dekho
                 </button>
                 <button
                   type="button"

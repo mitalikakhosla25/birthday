@@ -53,7 +53,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPhoto, onJumpToM
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage-100 border border-sage-300 text-sage-600 font-note text-base mb-5 shadow-sm">
                 <Sparkles className="w-4 h-4 text-butter-400 fill-butter-300" />
                 <span>
-                  EST. {BIRTHDAY_CONFIG.birthYear} • {BIRTHDAY_CONFIG.age} YEARS OF MAGIC
+                  EST. {BIRTHDAY_CONFIG.birthYear} • {BIRTHDAY_CONFIG.age} SAAL KA JAADU
                 </span>
               </div>
 
@@ -74,7 +74,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPhoto, onJumpToM
               </h1>
 
               <p className="font-hand text-2xl sm:text-3xl text-kraft-600 mt-4 leading-snug">
-                To my sunshine, my giggle partner & my forever little sister ♡
+                Meri sunshine, meri hansi ki wajah & meri forever chhoti behan ♡
               </p>
 
               <p className="font-body text-sm sm:text-base text-cocoa-700 mt-4 max-w-xl mx-auto lg:mx-0 leading-relaxed">
@@ -88,14 +88,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPhoto, onJumpToM
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-kraft-500 text-cream-50 font-note text-lg shadow-paper hover:bg-kraft-600 transition-all hover:-translate-y-0.5"
                 >
                   <Heart className="w-4 h-4 fill-peach-200 text-peach-200" />
-                  Explore our memories
+                  Humari yaadein dekho
                 </button>
                 <button
                   type="button"
                   onClick={() => scrollToSection('letter')}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cream-50 text-cocoa-800 border-2 border-sage-300 font-note text-lg hover:bg-sage-100 transition-all hover:-translate-y-0.5"
                 >
-                  Read your letter
+                  Tumhara letter padho
                 </button>
               </div>
             </div>
@@ -126,7 +126,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPhoto, onJumpToM
                   You will forever be my baby
                 </p>
                 <p className="font-note text-xs text-cocoa-700/75 mt-1 text-center">
-                  tap to open full photo ♡
+                  bada dekhne ke liye tap karo ♡
                 </p>
               </motion.button>
 
@@ -164,32 +164,32 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPhoto, onJumpToM
 
           <div className="relative z-10 text-center">
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-cream-50 drop-shadow-sm">
-              Pick one of my gifts for you
+              Koi bhi ek gift choose karo
             </h2>
             <p className="font-hand text-xl sm:text-2xl text-cream-100/95 mt-1">
-              Click any keepsake below to explore a little corner of your scrapbook
+              Kisi bhi keepsake pe click karo aur apna chhota sa corner explore karo
             </p>
 
             <div className="grid grid-cols-3 gap-2.5 sm:gap-8 mt-6 sm:mt-8 max-w-3xl mx-auto md:pl-16">
               {[
                 {
                   id: 'memories',
-                  label: 'MEMENTOS',
-                  sub: 'Our photos & film roll',
+                  label: 'YAADEIN',
+                  sub: 'Photos & film roll',
                   icon: <VintageCameraSVG className="w-20 h-16 sm:w-32 sm:h-24 mx-auto" />,
                   onClick: () => scrollToSection('memories'),
                 },
                 {
                   id: 'letter',
-                  label: 'MESSAGE',
-                  sub: 'Your sealed birthday letter',
+                  label: 'LETTER',
+                  sub: 'Pyaar se likha khat',
                   icon: <MiniEnvelopeSVG className="w-20 h-16 sm:w-32 sm:h-24 mx-auto" />,
                   onClick: () => scrollToSection('letter'),
                 },
                 {
                   id: 'music',
                   label: 'MUSIC',
-                  sub: 'Songs that feel like you',
+                  sub: 'Woh pyare gaane',
                   icon: <VintageCassetteSVG className="w-20 h-16 sm:w-32 sm:h-24 mx-auto" />,
                   onClick: onJumpToMusic,
                 },

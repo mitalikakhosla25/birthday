@@ -162,7 +162,7 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
               <ChevronLeft className="w-4 h-4" />
               Prev
             </button>
-            <span className="font-hand text-lg text-cream-100/90">swipe photos</span>
+            <span className="font-hand text-lg text-cream-100/90">swipe karo</span>
             <button
               type="button"
               onClick={() => onChangeIndex((currentIndex + 1) % photos.length)}

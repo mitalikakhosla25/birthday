@@ -17,9 +17,9 @@ import { PhotoLightbox } from './components/PhotoLightbox';
 import { FloatingMusicPlayer, useBirthdayAudio } from './components/FloatingMusicPlayer';
 
 const NAV_ITEMS = [
-  { id: 'memories', label: 'Memories', icon: Camera },
+  { id: 'memories', label: 'Yaadein', icon: Camera },
   { id: 'letter', label: 'Letter', icon: Mail },
-  { id: 'sixteen-things', label: '16 Things', icon: Heart },
+  { id: 'sixteen-things', label: '16 Baatein', icon: Heart },
   { id: 'gifts', label: 'Gifts', icon: Gift },
   { id: 'wish', label: 'Wish', icon: Sparkles },
 ];
@@ -122,7 +122,7 @@ export function App() {
                 >
                   <Icon className="w-4 h-4 text-peach-500" />
                   <span className="font-note text-[11px] leading-none tracking-tight whitespace-nowrap">
-                    {label === '16 Things' ? '16 Notes' : label}
+                    {label === '16 Baatein' ? '16 Notes' : label}
                   </span>
                 </a>
               ))}

@@ -23,15 +23,15 @@ export const LetterSection: React.FC = () => {
         >
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-cream-50 border border-kraft-200 text-kraft-600 font-note text-base shadow-sm">
             <Mail className="w-4 h-4 text-peach-500" />
-            Section C • Sealed With Love
+            Section C • Pyaar Se Likha
           </span>
           <h2 className="font-serif text-3xl sm:text-5xl font-bold text-cocoa-900 mt-3 drop-shadow-[0_1px_0_rgba(255,255,255,0.6)]">
-            A letter <span className="italic text-kraft-600">for you</span>
+            Ek chhota <span className="italic text-kraft-600">letter</span> tumhare liye
           </h2>
           <p className="font-hand text-2xl text-cocoa-800 mt-2">
             {isOpen
-              ? 'Read it slowly, keep it forever ♡'
-              : 'Untie the ribbon and open your birthday note!'}
+              ? 'Aaraam se padhna, aur hamesha sambhal ke rakhna ♡'
+              : 'Ribbon kholo aur apna birthday letter padho!'}
           </p>
         </motion.div>
 
@@ -101,7 +101,7 @@ export const LetterSection: React.FC = () => {
                     <GinghamBowSVG color="kraft" className="w-28 sm:w-36 h-auto drop-shadow-lg" />
                   </motion.div>
                   <span className="mt-4 inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-cream-50 text-cocoa-900 font-note text-lg shadow-paper group-hover:bg-peach-100 transition-colors">
-                    Open me
+                    Mujhe kholo!
                   </span>
                 </div>
               </motion.button>
@@ -197,7 +197,7 @@ export const LetterSection: React.FC = () => {
                     className="relative z-10 mt-1 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-cream-50/95 text-cocoa-900 font-note text-sm shadow-sm hover:bg-peach-100 transition-colors"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
-                    Fold back into envelope
+                    Wapas envelope mein rakho
                   </button>
                 </div>
 

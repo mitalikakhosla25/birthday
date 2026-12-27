@@ -58,20 +58,20 @@ export const SixteenThingsSection: React.FC<SixteenThingsSectionProps> = ({ onCe
         >
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-sage-100 border border-sage-300 text-sage-600 font-note text-base">
             <Heart className="w-4 h-4 fill-peach-300 text-peach-400" />
-            Section D • One For Every Year
+            Section D • Har Saal Ke Liye Ek
           </span>
           <h2 className="font-serif text-3xl sm:text-5xl font-bold text-cocoa-900 mt-3">
-            16 things I <span className="italic text-peach-500">love</span> about you
+            16 baatein jo mujhe <span className="italic text-peach-500">bahut pasand</span> hain
           </h2>
           <p className="font-hand text-2xl text-cocoa-700 mt-2">
-            Tap each little note to unfold a tiny reason you mean the world to me!
+            Har ek note pe tap karo aur dekho kyun tum itni special ho!
           </p>
 
           {/* Progress & Quick Actions */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream-50 border border-kraft-200 shadow-sm font-note text-base text-cocoa-800">
               <Sparkles className="w-4 h-4 text-butter-400 fill-butter-300" />
-              Opened: <strong>{opened.size}</strong> / {SIXTEEN_THINGS.length}
+              Khule hain: <strong>{opened.size}</strong> / {SIXTEEN_THINGS.length}
             </span>
             <button
               type="button"
@@ -79,7 +79,7 @@ export const SixteenThingsSection: React.FC<SixteenThingsSectionProps> = ({ onCe
               className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-sage-500 text-cream-50 font-note text-base hover:bg-sage-600 transition-colors shadow-sm"
             >
               <Unlock className="w-3.5 h-3.5" />
-              Open all 16
+              Saare 16 kholo
             </button>
             {opened.size > 0 && (
               <button
@@ -104,7 +104,7 @@ export const SixteenThingsSection: React.FC<SixteenThingsSectionProps> = ({ onCe
               className="mb-8 p-4 rounded-2xl bg-peach-100 border-2 border-dashed border-peach-300 text-center shadow-sm"
             >
               <p className="font-hand text-2xl sm:text-3xl text-cocoa-900">
-                You found all 16 notes! Honestly, I could easily write 1,600 more about you, Piyuuu ♡
+                Saare 16 notes khul gaye! Sach bolun toh main 1,600 aur likh sakti hoon tumhare baare mein, Piyuuu ♡
               </p>
             </motion.div>
           )}
@@ -157,7 +157,7 @@ export const SixteenThingsSection: React.FC<SixteenThingsSectionProps> = ({ onCe
                         className="w-8 h-8 my-2 drop-shadow-sm"
                       />
                       <span className="font-note text-sm text-cocoa-800 bg-cream-50/80 px-2.5 py-0.5 rounded-full">
-                        Tap to reveal
+                        Tap karo
                       </span>
                     </motion.div>
                   ) : (

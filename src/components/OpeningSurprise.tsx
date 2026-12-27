@@ -94,7 +94,7 @@ export const OpeningSurprise: React.FC<OpeningSurpriseProps> = ({
           animate={stage === 'revealed' ? { opacity: 0, y: -10 } : { opacity: 1, y: 0 }}
           className="font-serif italic text-3xl sm:text-5xl text-cream-50 font-semibold leading-tight drop-shadow-sm"
         >
-          For {BIRTHDAY_CONFIG.sisterName}, turning {BIRTHDAY_CONFIG.age}
+          For {BIRTHDAY_CONFIG.sisterName}, ab pure {BIRTHDAY_CONFIG.age} ki!
         </motion.h1>
 
         {/* Interactive Centerpiece Gift Box */}
@@ -152,7 +152,7 @@ export const OpeningSurprise: React.FC<OpeningSurpriseProps> = ({
                   Happy {BIRTHDAY_CONFIG.age}th Birthday, {BIRTHDAY_CONFIG.sisterName}!
                 </h2>
                 <p className="font-note text-lg text-cocoa-700 mt-2">
-                  Opening your handmade scrapbook…
+                  Tumhara scrapbook khul raha hai…
                 </p>
               </motion.div>
             )}
@@ -180,11 +180,11 @@ export const OpeningSurprise: React.FC<OpeningSurpriseProps> = ({
                 className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 min-h-[50px] rounded-full bg-cream-50 text-cocoa-900 font-note text-xl tracking-wide shadow-[0_10px_24px_-6px_rgba(45,28,16,0.45)] border-2 border-sage-300 hover:bg-sage-100 transition-colors"
               >
                 <Gift className="w-5 h-5 text-peach-500" />
-                Open your surprise
+                Apna surprise kholo
               </motion.button>
 
               <p className="font-hand text-base text-cream-200/85">
-                {isMusicPlaying ? '♪ sweet birthday music is playing' : '♪ tap to open & turn on the music!'}
+                {isMusicPlaying ? '♪ sweet birthday music chal raha hai' : '♪ tap karo, gift & sweet music dono start honge!'}
               </p>
             </motion.div>
           )}
@@ -197,7 +197,7 @@ export const OpeningSurprise: React.FC<OpeningSurpriseProps> = ({
             onClick={onComplete}
             className="mt-2 font-body text-xs text-cream-100/85 underline underline-offset-4 hover:text-cream-50"
           >
-            Enter scrapbook now →
+            Seedha scrapbook dekho →
           </button>
         )}
       </motion.div>
