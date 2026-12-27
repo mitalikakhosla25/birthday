@@ -7,16 +7,21 @@ import { BotanicalCornerVine, VintageGiftBoxSVG, ScrapbookSticker } from './Scra
 interface OpeningSurpriseProps {
   onComplete: () => void;
   onTriggerBurst: () => void;
+  onStartMusic: () => void;
+  isMusicPlaying: boolean;
 }
 
 export const OpeningSurprise: React.FC<OpeningSurpriseProps> = ({
   onComplete,
   onTriggerBurst,
+  onStartMusic,
+  isMusicPlaying,
 }) => {
   const [stage, setStage] = useState<'sealed' | 'opening' | 'revealed'>('sealed');
 
   const handleOpen = () => {
     if (stage !== 'sealed') return;
+    onStartMusic();
     setStage('opening');
     onTriggerBurst();
 
@@ -178,8 +183,8 @@ export const OpeningSurprise: React.FC<OpeningSurpriseProps> = ({
                 Open your surprise
               </motion.button>
 
-              <p className="font-hand text-base text-cream-200/80">
-                (tap the gift box or the button!)
+              <p className="font-hand text-base text-cream-200/85">
+                {isMusicPlaying ? '♪ sweet birthday music is playing' : '♪ tap to open & turn on the music!'}
               </p>
             </motion.div>
           )}

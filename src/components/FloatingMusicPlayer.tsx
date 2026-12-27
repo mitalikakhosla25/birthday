@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Music, Pause, Play, Volume2, VolumeX, X } from 'lucide-react';
 import { BIRTHDAY_CONFIG } from '../data/scrapbookData';
@@ -16,8 +16,46 @@ export const useBirthdayAudio = () => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [usingCustomAudio, setUsingCustomAudio] = useState(false);
+
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const musicBoxRef = useRef<MusicBoxPlayer | null>(null);
+  const userPausedRef = useRef(false);
+  const isPlayingRef = useRef(false);
+  const usingCustomRef = useRef(false);
+  const isMutedRef = useRef(false);
+
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
+
+  useEffect(() => {
+    isMutedRef.current = isMuted;
+  }, [isMuted]);
+
+  const startMusic = useCallback(async () => {
+    if (isPlayingRef.current || userPausedRef.current) return;
+
+    if (usingCustomRef.current && audioRef.current) {
+      try {
+        audioRef.current.muted = isMutedRef.current;
+        await audioRef.current.play();
+        isPlayingRef.current = true;
+        setIsPlaying(true);
+        return;
+      } catch {
+        // Autoplay blocked or custom MP3 unavailable — fall through to music box
+      }
+    }
+
+    if (musicBoxRef.current) {
+      musicBoxRef.current.setMuted(isMutedRef.current);
+      const started = await musicBoxRef.current.start();
+      if (started) {
+        isPlayingRef.current = true;
+        setIsPlaying(true);
+      }
+    }
+  }, []);
 
   useEffect(() => {
     const audio = new Audio(BIRTHDAY_CONFIG.musicFilePath);
@@ -25,54 +63,88 @@ export const useBirthdayAudio = () => {
     audio.volume = 0.55;
     audioRef.current = audio;
 
-    const handleCanPlay = () => setUsingCustomAudio(true);
-    const handleError = () => setUsingCustomAudio(false);
+    const handleCanPlay = () => {
+      usingCustomRef.current = true;
+      setUsingCustomAudio(true);
+      // If music box was running before custom MP3 finished loading, switch smoothly
+      if (isPlayingRef.current && !userPausedRef.current) {
+        audio.muted = isMutedRef.current;
+        audio
+          .play()
+          .then(() => musicBoxRef.current?.stop())
+          .catch(() => {});
+      }
+    };
+    const handleError = () => {
+      usingCustomRef.current = false;
+      setUsingCustomAudio(false);
+    };
 
     audio.addEventListener('canplaythrough', handleCanPlay);
     audio.addEventListener('error', handleError);
 
     musicBoxRef.current = new MusicBoxPlayer();
 
+    // 1. Try playing immediately when the link opens (succeeds on browsers that permit it)
+    startMusic();
+
+    // 2. Also unlock & start instantly on the very first touch/click anywhere on the page
+    const removeUnlockListeners = () => {
+      window.removeEventListener('pointerdown', unlockOnFirstGesture);
+      window.removeEventListener('touchstart', unlockOnFirstGesture);
+      window.removeEventListener('click', unlockOnFirstGesture);
+      window.removeEventListener('keydown', unlockOnFirstGesture);
+    };
+
+    const unlockOnFirstGesture = () => {
+      if (isPlayingRef.current || userPausedRef.current) {
+        removeUnlockListeners();
+        return;
+      }
+      void startMusic().then(() => {
+        if (isPlayingRef.current || userPausedRef.current) {
+          removeUnlockListeners();
+        }
+      });
+    };
+
+    window.addEventListener('pointerdown', unlockOnFirstGesture, { passive: true });
+    window.addEventListener('touchstart', unlockOnFirstGesture, { passive: true });
+    window.addEventListener('click', unlockOnFirstGesture, { passive: true });
+    window.addEventListener('keydown', unlockOnFirstGesture, { passive: true });
+
     return () => {
+      removeUnlockListeners();
       audio.pause();
       audio.removeEventListener('canplaythrough', handleCanPlay);
       audio.removeEventListener('error', handleError);
       musicBoxRef.current?.dispose();
     };
-  }, []);
+  }, [startMusic]);
 
-  const togglePlay = async () => {
-    if (isPlaying) {
+  const togglePlay = useCallback(async () => {
+    if (isPlayingRef.current) {
+      userPausedRef.current = true;
       audioRef.current?.pause();
       musicBoxRef.current?.stop();
+      isPlayingRef.current = false;
       setIsPlaying(false);
       return;
     }
 
-    if (usingCustomAudio && audioRef.current) {
-      try {
-        audioRef.current.muted = isMuted;
-        await audioRef.current.play();
-        setIsPlaying(true);
-        return;
-      } catch {
-        // Fallback to gentle Web Audio music box
-      }
-    }
+    userPausedRef.current = false;
+    await startMusic();
+  }, [startMusic]);
 
-    musicBoxRef.current?.setMuted(isMuted);
-    musicBoxRef.current?.start();
-    setIsPlaying(true);
-  };
-
-  const toggleMute = () => {
-    const next = !isMuted;
+  const toggleMute = useCallback(() => {
+    const next = !isMutedRef.current;
+    isMutedRef.current = next;
     setIsMuted(next);
     if (audioRef.current) audioRef.current.muted = next;
     musicBoxRef.current?.setMuted(next);
-  };
+  }, []);
 
-  return { isPlaying, isMuted, usingCustomAudio, togglePlay, toggleMute };
+  return { isPlaying, isMuted, usingCustomAudio, startMusic, togglePlay, toggleMute };
 };
 
 export const FloatingMusicPlayer: React.FC<FloatingMusicPlayerProps> = ({
@@ -107,7 +179,7 @@ export const FloatingMusicPlayer: React.FC<FloatingMusicPlayerProps> = ({
                   {BIRTHDAY_CONFIG.featuredSong.title}
                 </p>
                 <p className="font-body text-[11px] text-cocoa-700/80 truncate">
-                  {usingCustomAudio ? 'Custom song loaded' : 'Gentle built-in music box'}
+                  {usingCustomAudio ? 'Custom song loaded' : 'Sweet built-in music box'}
                 </p>
               </div>
               <button

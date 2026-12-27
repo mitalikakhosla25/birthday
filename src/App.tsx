@@ -69,6 +69,8 @@ export function App() {
           {showOpening && (
             <OpeningSurprise
               onTriggerBurst={() => triggerBurst(true)}
+              onStartMusic={audio.startMusic}
+              isMusicPlaying={audio.isPlaying}
               onComplete={handleOpeningComplete}
             />
           )}

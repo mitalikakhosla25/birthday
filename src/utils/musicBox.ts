@@ -1,8 +1,12 @@
-// Gentle Web Audio API music-box lullaby fallback.
-// Plays automatically when the user presses Play if public/music/song.mp3
-// hasn't been added yet — so the music player always feels magical!
+// Lush, sweet Web Audio API cottagecore music-box & soft celesta lullaby.
+// Automatically plays if public/music/song.mp3 hasn't been added yet!
 
 const NOTE_FREQS: Record<string, number> = {
+  C3: 130.81,
+  F3: 174.61,
+  G3: 196.0,
+  A3: 220.0,
+  Bb3: 233.08,
   C4: 261.63,
   D4: 293.66,
   E4: 329.63,
@@ -10,48 +14,94 @@ const NOTE_FREQS: Record<string, number> = {
   G4: 392.0,
   A4: 440.0,
   Bb4: 466.16,
-  B4: 493.88,
   C5: 523.25,
   D5: 587.33,
   E5: 659.25,
   F5: 698.46,
   G5: 783.99,
+  A5: 880.0,
 };
 
-// Soft, dreamy music-box "Happy Birthday" inspired waltz in F/C major
-const MELODY: Array<{ note: string; beat: number; dur: number }> = [
-  { note: 'C4', beat: 0, dur: 0.7 },
-  { note: 'C4', beat: 0.75, dur: 0.25 },
-  { note: 'D4', beat: 1, dur: 1 },
-  { note: 'C4', beat: 2, dur: 1 },
-  { note: 'F4', beat: 3, dur: 1 },
-  { note: 'E4', beat: 4, dur: 2 },
+interface NoteEvent {
+  note: string;
+  beat: number;
+  dur: number;
+  vel?: number;
+}
 
-  { note: 'C4', beat: 6.5, dur: 0.7 },
-  { note: 'C4', beat: 7.25, dur: 0.25 },
-  { note: 'D4', beat: 7.5, dur: 1 },
-  { note: 'C4', beat: 8.5, dur: 1 },
-  { note: 'G4', beat: 9.5, dur: 1 },
-  { note: 'F4', beat: 10.5, dur: 2 },
+// Sweet, nostalgic "Happy Birthday" music-box waltz arrangement in warm F major
+const MELODY: NoteEvent[] = [
+  // Phrase 1: "Happy birthday to you"
+  { note: 'C5', beat: 0.0, dur: 0.72, vel: 0.72 },
+  { note: 'C5', beat: 0.75, dur: 0.25, vel: 0.62 },
+  { note: 'D5', beat: 1.0, dur: 1.0, vel: 0.85 },
+  { note: 'C5', beat: 2.0, dur: 1.0, vel: 0.78 },
+  { note: 'F5', beat: 3.0, dur: 1.0, vel: 0.9 },
+  { note: 'E5', beat: 4.0, dur: 2.0, vel: 0.82 },
 
-  { note: 'C4', beat: 13, dur: 0.7 },
-  { note: 'C4', beat: 13.75, dur: 0.25 },
-  { note: 'C5', beat: 14, dur: 1 },
-  { note: 'A4', beat: 15, dur: 1 },
-  { note: 'F4', beat: 16, dur: 1 },
-  { note: 'E4', beat: 17, dur: 1 },
-  { note: 'D4', beat: 18, dur: 1.8 },
+  // Phrase 2: "Happy birthday to you"
+  { note: 'C5', beat: 6.5, dur: 0.72, vel: 0.72 },
+  { note: 'C5', beat: 7.25, dur: 0.25, vel: 0.62 },
+  { note: 'D5', beat: 7.5, dur: 1.0, vel: 0.85 },
+  { note: 'C5', beat: 8.5, dur: 1.0, vel: 0.78 },
+  { note: 'G5', beat: 9.5, dur: 1.0, vel: 0.92 },
+  { note: 'F5', beat: 10.5, dur: 2.0, vel: 0.85 },
 
-  { note: 'Bb4', beat: 20.5, dur: 0.7 },
-  { note: 'Bb4', beat: 21.25, dur: 0.25 },
-  { note: 'A4', beat: 21.5, dur: 1 },
-  { note: 'F4', beat: 22.5, dur: 1 },
-  { note: 'G4', beat: 23.5, dur: 1 },
-  { note: 'F4', beat: 24.5, dur: 2.5 },
+  // Phrase 3: "Happy birthday dear Piyuuu"
+  { note: 'C5', beat: 13.0, dur: 0.72, vel: 0.72 },
+  { note: 'C5', beat: 13.75, dur: 0.25, vel: 0.65 },
+  { note: 'A5', beat: 14.0, dur: 1.0, vel: 0.95 },
+  { note: 'F5', beat: 15.0, dur: 1.0, vel: 0.84 },
+  { note: 'F5', beat: 16.0, dur: 0.9, vel: 0.72 },
+  { note: 'E5', beat: 17.0, dur: 1.0, vel: 0.78 },
+  { note: 'D5', beat: 18.0, dur: 1.9, vel: 0.82 },
+
+  // Phrase 4: "Happy birthday to you"
+  { note: 'Bb4', beat: 20.5, dur: 0.72, vel: 0.75 },
+  { note: 'Bb4', beat: 21.25, dur: 0.25, vel: 0.68 },
+  { note: 'A5', beat: 21.5, dur: 1.0, vel: 0.9 },
+  { note: 'F5', beat: 22.5, dur: 1.0, vel: 0.82 },
+  { note: 'G5', beat: 23.5, dur: 1.0, vel: 0.88 },
+  { note: 'F5', beat: 24.5, dur: 2.8, vel: 0.85 },
 ];
 
-const LOOP_SECONDS = 17.5;
-const SEC_PER_BEAT = 0.58;
+// Gentle warm arpeggiated harp/celesta accompaniment underneath
+const CHORDS: NoteEvent[] = [
+  // F major
+  { note: 'F3', beat: 1.0, dur: 2.8, vel: 0.26 },
+  { note: 'A3', beat: 1.5, dur: 2.2, vel: 0.2 },
+  { note: 'C4', beat: 2.0, dur: 1.8, vel: 0.22 },
+  // C major
+  { note: 'C3', beat: 4.0, dur: 2.5, vel: 0.24 },
+  { note: 'G3', beat: 4.5, dur: 2.0, vel: 0.19 },
+  { note: 'Bb3', beat: 5.0, dur: 1.6, vel: 0.16 },
+  // C7 -> F major
+  { note: 'C3', beat: 7.5, dur: 2.4, vel: 0.24 },
+  { note: 'G3', beat: 8.0, dur: 2.0, vel: 0.19 },
+  { note: 'E4', beat: 8.5, dur: 1.6, vel: 0.16 },
+  { note: 'F3', beat: 10.5, dur: 2.5, vel: 0.26 },
+  { note: 'A3', beat: 11.0, dur: 2.0, vel: 0.2 },
+  { note: 'C4', beat: 11.5, dur: 1.6, vel: 0.22 },
+  // F -> Bb
+  { note: 'F3', beat: 14.0, dur: 2.6, vel: 0.25 },
+  { note: 'C4', beat: 14.5, dur: 2.0, vel: 0.2 },
+  { note: 'A4', beat: 15.0, dur: 1.6, vel: 0.18 },
+  { note: 'Bb3', beat: 17.0, dur: 2.8, vel: 0.24 },
+  { note: 'D4', beat: 17.5, dur: 2.2, vel: 0.19 },
+  { note: 'F4', beat: 18.0, dur: 1.8, vel: 0.18 },
+  // F -> C7 -> F closing cadence
+  { note: 'F3', beat: 21.5, dur: 2.0, vel: 0.24 },
+  { note: 'A3', beat: 22.0, dur: 1.6, vel: 0.2 },
+  { note: 'C3', beat: 23.5, dur: 1.4, vel: 0.22 },
+  { note: 'G3', beat: 24.0, dur: 1.2, vel: 0.18 },
+  { note: 'F3', beat: 24.5, dur: 3.6, vel: 0.28 },
+  { note: 'A3', beat: 24.9, dur: 3.2, vel: 0.22 },
+  { note: 'C4', beat: 25.3, dur: 2.8, vel: 0.22 },
+  { note: 'F4', beat: 25.7, dur: 2.5, vel: 0.2 },
+];
+
+const SEC_PER_BEAT = 0.6;
+const LOOP_SECONDS = 29 * SEC_PER_BEAT;
 
 export class MusicBoxPlayer {
   private ctx: AudioContext | null = null;
@@ -60,66 +110,106 @@ export class MusicBoxPlayer {
   private playing = false;
   private muted = false;
 
-  private ensureContext() {
-    if (!this.ctx) {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      this.ctx = new AudioCtx();
-      this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.value = this.muted ? 0 : 0.16;
-      this.masterGain.connect(this.ctx.destination);
+  private ensureContext(): AudioContext | null {
+    try {
+      if (!this.ctx) {
+        const AudioCtx =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        this.ctx = new AudioCtx();
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = this.muted ? 0 : 0.22;
+        this.masterGain.connect(this.ctx.destination);
+      }
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+      return this.ctx;
+    } catch {
+      return null;
     }
-    if (this.ctx.state === 'suspended') {
-      this.ctx.resume().catch(() => {});
-    }
+  }
+
+  private playBellNote(freq: number, start: number, duration: number, velocity: number, isMelody: boolean) {
+    if (!this.ctx || !this.masterGain) return;
+
+    const osc = this.ctx.createOscillator();
+    const sparkle = this.ctx.createOscillator();
+    const sparkleGain = this.ctx.createGain();
+    const env = this.ctx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, start);
+
+    // Subtle music-box tine harmonic shimmer
+    sparkle.type = 'triangle';
+    sparkle.frequency.setValueAtTime(freq * 2, start);
+    sparkleGain.gain.setValueAtTime(isMelody ? 0.16 : 0.05, start);
+
+    env.gain.setValueAtTime(0.0001, start);
+    env.gain.linearRampToValueAtTime(velocity, start + 0.016);
+    env.gain.exponentialRampToValueAtTime(velocity * 0.35, start + duration * 0.42);
+    env.gain.exponentialRampToValueAtTime(0.0006, start + duration);
+
+    osc.connect(env);
+    sparkle.connect(sparkleGain);
+    sparkleGain.connect(env);
+    env.connect(this.masterGain);
+
+    osc.start(start);
+    sparkle.start(start);
+    osc.stop(start + duration + 0.06);
+    sparkle.stop(start + duration + 0.06);
   }
 
   private schedulePhrase() {
     if (!this.ctx || !this.masterGain || !this.playing) return;
     const now = this.ctx.currentTime + 0.08;
 
+    for (const item of CHORDS) {
+      const freq = NOTE_FREQS[item.note];
+      if (!freq) continue;
+      this.playBellNote(
+        freq,
+        now + item.beat * SEC_PER_BEAT,
+        Math.max(0.7, item.dur * SEC_PER_BEAT * 1.4),
+        item.vel ?? 0.22,
+        false
+      );
+    }
+
     for (const item of MELODY) {
       const freq = NOTE_FREQS[item.note];
       if (!freq) continue;
-      const start = now + item.beat * SEC_PER_BEAT;
-      const duration = Math.max(0.5, item.dur * SEC_PER_BEAT * 1.45);
-
-      const osc = this.ctx.createOscillator();
-      const overtone = this.ctx.createOscillator();
-      const noteGain = this.ctx.createGain();
-
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, start);
-
-      overtone.type = 'triangle';
-      overtone.frequency.setValueAtTime(freq * 2, start);
-
-      const overtoneGain = this.ctx.createGain();
-      overtoneGain.gain.setValueAtTime(0.18, start);
-
-      noteGain.gain.setValueAtTime(0.0001, start);
-      noteGain.gain.linearRampToValueAtTime(0.65, start + 0.015);
-      noteGain.gain.exponentialRampToValueAtTime(0.0008, start + duration);
-
-      osc.connect(noteGain);
-      overtone.connect(overtoneGain);
-      overtoneGain.connect(noteGain);
-      noteGain.connect(this.masterGain);
-
-      osc.start(start);
-      overtone.start(start);
-      osc.stop(start + duration + 0.05);
-      overtone.stop(start + duration + 0.05);
+      this.playBellNote(
+        freq,
+        now + item.beat * SEC_PER_BEAT,
+        Math.max(0.65, item.dur * SEC_PER_BEAT * 1.55),
+        item.vel ?? 0.78,
+        true
+      );
     }
   }
 
-  start() {
-    this.ensureContext();
-    if (this.playing) return;
+  async start(): Promise<boolean> {
+    const ctx = this.ensureContext();
+    if (!ctx) return false;
+    if (ctx.state === 'suspended') {
+      try {
+        await ctx.resume();
+      } catch {
+        return false;
+      }
+    }
+    if (ctx.state !== 'running') return false;
+    if (this.playing) return true;
+
     this.playing = true;
     this.schedulePhrase();
     this.timer = window.setInterval(() => {
       if (this.playing) this.schedulePhrase();
     }, LOOP_SECONDS * 1000);
+    return true;
   }
 
   stop() {
@@ -133,7 +223,7 @@ export class MusicBoxPlayer {
   setMuted(muted: boolean) {
     this.muted = muted;
     if (this.masterGain && this.ctx) {
-      this.masterGain.gain.setTargetAtTime(muted ? 0 : 0.16, this.ctx.currentTime, 0.06);
+      this.masterGain.gain.setTargetAtTime(muted ? 0 : 0.22, this.ctx.currentTime, 0.06);
     }
   }
 
