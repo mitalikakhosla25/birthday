@@ -62,14 +62,14 @@ export const BIRTHDAY_CONFIG = {
   heroSubtitle:
     'Ye chhota sa digital scrapbook maine pure pyaar se banaya hai — humari photos, purani yaadein, chhoti-chhoti baatein aur woh saari feelings jo bolne mein thodi sharm aati hai. Happy Sweet 16, jaan!',
   senderSignature: 'Hamesha tumhari, Didi',
-  senderShort: 'Pyaar se, Didi',
+  senderShort: 'Didi',
   // Custom MP3 song yahan daalo: public/music/song.mp3
   musicFilePath: '/music/song.mp3',
   featuredSong: {
     title: 'Sweet 16 Music Box',
     artist: 'Sirf Piyuuu ke liye (apna song bhi daal sakti ho!)',
     dedication:
-      'Ye pyari si dhun mujhe humari long drives, tumhari crazy hansi aur un sab afternoons ki yaad dilati hai jo kabhi khatam nahi honi chahiye thi.',
+      'My baby',
   },
 };
 
@@ -368,7 +368,7 @@ export const SIXTEEN_THINGS: LoveReason[] = [
   {
     number: 16,
     title: 'Bas tum, jaise tum ho',
-    message: 'Main kisi bhi lifetime mein sirf tumhari hi badi behan banna chahungi. Happy Sweet 16, jaan!',
+    message: 'Main kisi bhi lifetime mein sirf tumhari hi badi behan banna chahungi. Happy Sweet 16, Baby!',
     stamp: 'bow',
     tint: 'butter',
   },
@@ -394,7 +394,7 @@ export const GIFT_SURPRISES: GiftSurprise[] = [
     label: 'Gift No. 2',
     ribbonColor: 'sage',
     tag: 'Pyari Yaad',
-    title: 'Humari Sabse Cute Bachpan Wali Photo',
+    title: 'Humari Sabse Cute Wali Photo',
     message:
       'Dekho hum dono kitni chhoti aur adorable thi! Time kitni jaldi nikal gaya, par yeh bonding kabhi nahi badli.',
     imageSrc: '/photos/us.jpg',
@@ -418,7 +418,7 @@ export const GIFT_SURPRISES: GiftSurprise[] = [
     tag: 'Ek Vaada',
     title: '16th Year Ke Liye Mera Promise',
     message:
-      'Jab bhi kuch bolna ho, rona ho, ghoomna ho, kapde chahiye hon ya bas hug chahiye ho — Didi hamesha sirf ek call door hai.',
+      'Jab bhi kuch bolna ho, rona ho, ghoomna ho, kapde chahiye hon ya bas hug chahiye ho — Didi ko ek call krdo bs.',
     emoji: '💌',
   },
 ];
@@ -430,19 +430,19 @@ export const DEDICATED_TRACKS: TrackItem[] = [
   {
     title: 'Sweet 16 Music Box',
     artist: 'Built-in Lullaby',
-    note: 'Apna pasandida song daalne ke liye public/music/song.mp3 add karo',
+    note: 'suno ab ',
     duration: 'Loop',
   },
   {
     title: 'Gaadi Wale Gaane',
     artist: 'Playlist Track 02',
-    note: 'Woh gaana jo hum dono full volume pe gaate hain',
+    note: 'song suno aur nacho',
     duration: '3:28',
   },
   {
     title: 'Meri Chhoti Piyuuu',
     artist: 'Playlist Track 03',
-    note: 'Ek soft si dhun jo tumhari yaad dilaye',
+    note: 'Birthday song',
     duration: '4:05',
   },
 ];
@@ -453,7 +453,7 @@ export const DEDICATED_TRACKS: TrackItem[] = [
 export const FINAL_MESSAGE = {
   heading: '16 saal ki yeh khoobsurat shuruat',
   quote:
-    'Meri forever favourite ladki, tum chahe kitni bhi badi ho jao, mere liye hamesha meri chhoti si baby rahogi. Dua hai ki tumhara 16th year utna hi khoobsurat aur special ho jitni tum ho. I love you endlessly!',
+    'Meri forever favourite, tu chahe kitni bhi badi ho ja, mere liye hamesha meri chhoti si baby rahogi. wish hai ki tumhara 16th year utna hi aacha bdia  aur special ho jitni tum ho. I love you endlessly!',
   caption: 'Aankhein band karo, wish maango aur cake pe tap karke candles bujha do ♡',
   wishedText: 'Wish taaron tak pahunch gayi! Tumhara har sapna poora ho, Piyuuu! ✨',
 };
