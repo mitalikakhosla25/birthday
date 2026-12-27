@@ -92,7 +92,7 @@ export const SCRAPBOOK_PHOTOS: ScrapbookPhoto[] = [
   {
     id: 'baby-birthday',
     src: '/photos/baby-birthday.jpg',
-    title: 'Where All The Magic Began',
+    title: 'You will forever be my baby',
     caption: 'Look at that tiny birthday hat and those big curious eyes… my little baby girl!',
     date: 'Throwback',
     location: 'Home sweet home',

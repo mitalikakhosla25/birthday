@@ -18,7 +18,7 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPhoto, onJumpToMusic }) => {
-  const heroPhotoIndex = SCRAPBOOK_PHOTOS.findIndex((p) => p.id === 'sisters-together');
+  const heroPhotoIndex = SCRAPBOOK_PHOTOS.findIndex((p) => p.id === 'baby-birthday');
   const heroPhoto = SCRAPBOOK_PHOTOS[heroPhotoIndex >= 0 ? heroPhotoIndex : 0];
 
   const scrollToSection = (id: string) => {
@@ -118,20 +118,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPhoto, onJumpToM
                 <div className="aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-cream-200">
                   <img
                     src={heroPhoto.src}
-                    alt={heroPhoto.title}
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    alt="You will forever be my baby"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <p className="font-hand text-2xl text-cocoa-800 mt-3 text-center leading-none">
-                  {heroPhoto.title}
+                <p className="font-hand text-2xl text-cocoa-800 mt-3 text-center leading-tight">
+                  You will forever be my baby
                 </p>
                 <p className="font-note text-xs text-cocoa-700/75 mt-1 text-center">
                   tap to open full photo ♡
                 </p>
               </motion.button>
 
-              {/* Little decorative birthday cake tucked at bottom corner (visible on mobile too!) */}
-              <div className="-mt-10 -ml-36 sm:-mt-12 sm:-ml-44 z-20 pointer-events-none animate-float-gentle">
+              {/* Little decorative birthday cake tucked at bottom-left corner */}
+              <div className="-mt-10 -ml-48 sm:-mt-16 sm:-ml-64 z-20 pointer-events-none animate-float-gentle">
                 <BirthdayCakeSVG candlesLit={true} className="w-20 h-20 sm:w-28 sm:h-28 drop-shadow-md" />
               </div>
               <ScrapbookSticker
